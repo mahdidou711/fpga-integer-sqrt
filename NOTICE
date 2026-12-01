@@ -1,0 +1,22 @@
+FPGA Integer Square Root — third-party notices
+
+LICENSE applies to the contributions by Mehdi Bouama.
+
+External VHDL primitives
+reg.vhd and add_sub.vhd are required by the structural cores. The suppliers'
+redistribution terms have not been established. This working tree omits the
+source files. See THIRD_PARTY.md for the expected paths and checksums.
+
+Intel (Altera) Nios II IP and tool outputs
+The Nios II Qsys designs reference altera_up_avalon_sram and altera_up_clocks
+from the Altera University Program v13.0. Install these external components
+separately under the applicable vendor terms. Altera notices in project files
+remain applicable to the corresponding material.
+
+Mentor Graphics ModelSim project files
+The ModelSim projects retain their Mentor Graphics copyright and trademark
+notices. The notices in these files govern the vendor material they identify.
+
+Terasic DE1 pin assignments
+The Cyclone II projects use Terasic DE1 pin assignments. The exact source
+document for those assignments has not been identified.
