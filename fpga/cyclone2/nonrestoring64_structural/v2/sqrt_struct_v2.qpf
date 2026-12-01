@@ -1,0 +1,4 @@
+QUARTUS_VERSION = "13.0"
+DATE = "14:58:00  October 20, 2026"
+
+PROJECT_REVISION = "sqrt_struct_v2"
