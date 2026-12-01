@@ -1,0 +1,55 @@
+# Quartus II 13.0 SP1: regenerable output
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.qdf
+*.bak
+*.sof
+*.pof
+*.jdi
+*.pin
+*.done
+*.cdf
+
+# ModelSim: regenerable libraries and traces
+work/
+transcript
+vsim.wlf
+*.wlf
+*.vstf
+modelsim.ini
+*.mti
+
+# Host build output
+/build/
+
+# Editors and local tools
+*~
+*.swp
+.vscode/
+.idea/
+
+
+# External VHDL blocks (see THIRD_PARTY.md)
+/rtl/nonrestoring64/structural/primitives/reg.vhd
+/rtl/nonrestoring64/structural/primitives/add_sub.vhd
+
+# Generated results and local environments
+# Only the published result folders are tracked; other files there are local output.
+/results/*
+!/results/quartus_cyclone2/
+/results/quartus_cyclone2/*
+!/results/quartus_cyclone2/de1_comparison/
+/nios2/results/*
+!/nios2/results/README.md
+!/nios2/results/pio/
+!/nios2/results/software_sqrt/
+!/nios2/results/coprocessor_pio/
+!/nios2/results/custom_instruction/
+!/nios2/results/avalon_mm/
+/documentation_interne/
+AGENTS.md
+.env
