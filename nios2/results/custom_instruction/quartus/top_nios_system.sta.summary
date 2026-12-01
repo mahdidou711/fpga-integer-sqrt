@@ -1,0 +1,61 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 4.547
+TNS   : 0.000
+
+Type  : Slow Model Hold 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 0.445
+TNS   : 0.000
+
+Type  : Slow Model Recovery 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 5.527
+TNS   : 0.000
+
+Type  : Slow Model Removal 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 1.188
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 7.436
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'CLOCK_50'
+Slack : 10.000
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'altera_reserved_tck'
+Slack : 97.531
+TNS   : 0.000
+
+Type  : Fast Model Setup 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 7.851
+TNS   : 0.000
+
+Type  : Fast Model Hold 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Recovery 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 7.602
+TNS   : 0.000
+
+Type  : Fast Model Removal 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 0.590
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'u0|clocks|DE_Clock_Generator_System|pll|clk[0]'
+Slack : 7.873
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'CLOCK_50'
+Slack : 10.000
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'altera_reserved_tck'
+Slack : 97.778
+TNS   : 0.000
+
+------------------------------------------------------------

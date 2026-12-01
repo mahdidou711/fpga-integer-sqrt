@@ -1,0 +1,25 @@
+Verbatim extract from a Quartus II 13.0 SP1 TimeQuest report.
+Source  : Quartus/coprocessor_pio/output_files/top_nios_system.sta.rpt (not tracked in Git)
+SHA-256 : 8d3097b50567dd1769a71564d5393f8fb5e75ba7b83f737dbd786534ff4b8cee
+
++------------------------------------------------------------------------------------+
+; Slow Model Fmax Summary                                                            ;
++----------+-----------------+------------------------------------------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name                                     ; Note ;
++----------+-----------------+------------------------------------------------+------+
+; 68.7 MHz ; 68.7 MHz        ; u0|clocks|DE_Clock_Generator_System|pll|clk[0] ;      ;
++----------+-----------------+------------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 44    ; 44   ;
+; Unconstrained Input Port Paths  ; 46    ; 46   ;
+; Unconstrained Output Ports      ; 86    ; 86   ;
+; Unconstrained Output Port Paths ; 118   ; 118  ;
++---------------------------------+-------+------+

@@ -1,0 +1,20 @@
+metric_id	metric_label	unit	capacity_ep2c20	pio_original_build	pio_no_data_cache_original_build	delta_original_build	delta_pct_original_build	pio_rebuild	pio_no_data_cache_rebuild	source_file_and_lines
+le_map	Total logic elements (Analysis & Synthesis)	LE	18752	5064	4235	-829	-16.37%	5069	4234	top_nios_system.map.summary:L7
+le_fit	Total logic elements (Fitter Final)	LE	18752	4610	3804	-806	-17.48%	4614	3802	top_nios_system.fit.summary:L9;top_nios_system.fit.rpt:L80
+comb_fit	Total combinational functions (Fitter Final)	LUT4	18752	4112	3403	-709	-17.24%	4117	3402	top_nios_system.fit.summary:L10;top_nios_system.fit.rpt:L81
+reg_ded_fit	Dedicated logic registers (Fitter Final)	reg	18752	3014	2502	-512	-16.99%	3014	2502	top_nios_system.fit.summary:L11;top_nios_system.fit.rpt:L82
+reg_tot_fit	Total registers (Fitter Final)	reg	18752	3082	2570	-512	-16.61%	3082	2570	top_nios_system.fit.summary:L12;top_nios_system.fit.rpt:L83
+mem_bits	Total memory bits	bits	239616	151712	147328	-4384	-2.89%	151712	147328	top_nios_system.fit.summary:L15;top_nios_system.fit.rpt:L86
+dsp_9bit	Embedded Multiplier 9-bit elements	mult9	52	4	4	0	0.00%	4	4	top_nios_system.fit.summary:L16;top_nios_system.fit.rpt:L87
+plls	Total PLLs	PLL	4	1	1	0	0.00%	1	1	top_nios_system.fit.summary:L17;top_nios_system.fit.rpt:L88
+pins	Total pins	pins	315	204	204	0	0.00%	204	204	top_nios_system.fit.summary:L13;top_nios_system.fit.rpt:L84
+fmax_slow_85c	Slow Model Fmax (85C, pll|clk[0])	MHz	50.0	72.9	76.46	+3.56	+4.88%	72.89	79.48	top_nios_system.sta.rpt:L138-143
+slack_setup_slow	Slow Model Setup Slack (pll|clk[0])	ns	0.000	5.729	5.620	-0.109	-1.90%	6.001	5.098	top_nios_system.sta.summary:L6-8;top_nios_system.sta.rpt:L152-157
+slack_hold_slow	Slow Model Hold Slack (pll|clk[0])	ns	0.000	0.445	0.445	0.000	0.00%	0.445	0.445	top_nios_system.sta.summary:L10-12;top_nios_system.sta.rpt:L163-168
+slack_setup_fast	Fast Model Setup Slack (0C, pll|clk[0])	ns	0.000	8.312	8.262	-0.050	-0.60%	8.521	8.038	top_nios_system.sta.summary:L34-36
+slack_hold_fast	Fast Model Hold Slack (0C, pll|clk[0])	ns	0.000	0.215	0.215	0.000	0.00%	0.215	0.215	top_nios_system.sta.summary:L38-40
+ucp_clocks	Unconstrained Clocks (Setup/Hold)	clocks	0	0	0	0	0.00%	0	0	top_nios_system.sta.rpt:L2577
+ucp_in_ports	Unconstrained Input Ports (Setup/Hold)	ports	-	43	43	0	0.00%	43	43	top_nios_system.sta.rpt:L2578
+ucp_in_paths	Unconstrained Input Port Paths (Setup/Hold)	paths	-	43	43	0	0.00%	43	43	top_nios_system.sta.rpt:L2579
+ucp_out_ports	Unconstrained Output Ports (Setup/Hold)	ports	-	86	86	0	0.00%	86	86	top_nios_system.sta.rpt:L2580
+ucp_out_paths	Unconstrained Output Port Paths (Setup/Hold)	paths	-	118	118	0	0.00%	118	118	top_nios_system.sta.rpt:L2581

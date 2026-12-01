@@ -1,0 +1,34 @@
+# Local third-party IP
+/backup_University_Program/
+
+# Quartus, Qsys and ModelSim output
+Quartus/*/db/
+Quartus/*/incremental_db/
+Quartus/*/simulation/
+Quartus/*/.qsys_edit/
+Quartus/*/output_files/
+Quartus/*/*.qws
+Quartus/*/*.cdf
+Quartus/*/*.pln
+Quartus/*/nios_system/
+Quartus/*/nios_system.cmp
+Quartus/*/nios_system.html
+Quartus/*/nios_system.sopcinfo
+Quartus/*/nios_system.bsf
+Quartus/*/nios_system_generation*.rpt
+
+# Generated software (scripts, or Nios II Software Build Tools for Eclipse)
+Quartus/*/software/
+Software/*/bsp/
+Software/*/app/obj/
+Software/*/app/Makefile
+Software/*/app/*.elf
+Software/*/app/*.map
+Software/*/app/*.objdump
+Software/*/build/
+
+# Editor and script temporary output
+*.bak*
+*~
+*.swp
+*.tmp

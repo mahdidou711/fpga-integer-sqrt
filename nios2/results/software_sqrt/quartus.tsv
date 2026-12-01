@@ -1,0 +1,6 @@
+project	flow_status	LE	registers	memory_bits	M4K	mult_9b	pll	nios_core_licence	time_limited	setup_slack_ns	hold_slack_slow_ns	hold_slack_fast_ns	fmax_mhz
+nios2e	Successful - Mon Nov 16 14:34:54 2026           	2,965 / 18,752 ( 16 % )	1875	142,336 / 239,616 ( 59 % )	38/52(73%)	0 / 52 ( 0 % )	1 / 4 ( 25 % )	not_encrypted	0	7.088	0.445	0.215	77.45MHz
+nios2s_icache_512	Successful - Mon Nov 16 14:35:29 2026           	3,797 / 18,752 ( 20 % )	2502	146,816 / 239,616 ( 61 % )	40/52(77%)	4 / 52 ( 8 % )	1 / 4 ( 25 % )	Licensed	0	6.200	0.445	0.215	73.16MHz
+nios2s_icache_2k	Successful - Mon Nov 16 14:36:07 2026           	3,792 / 18,752 ( 20 % )	2504	160,128 / 239,616 ( 67 % )	43/52(83%)	4 / 52 ( 8 % )	1 / 4 ( 25 % )	Licensed	0	4.952	0.445	0.215	66.45MHz
+nios2f_caches_512	Successful - Mon Nov 16 14:36:49 2026           	4,831 / 18,752 ( 26 % )	3232	151,712 / 239,616 ( 63 % )	43/52(83%)	4 / 52 ( 8 % )	1 / 4 ( 25 % )	Licensed	0	5.843	0.445	0.215	70.64MHz
+nios2f_caches_2k	Successful - Mon Nov 16 14:38:04 2026           	4,845 / 18,752 ( 26 % )	3232	178,048 / 239,616 ( 74 % )	49/52(94%)	4 / 52 ( 8 % )	1 / 4 ( 25 % )	Licensed	0	5.110	0.445	0.215	67.16MHz
