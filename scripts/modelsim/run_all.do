@@ -13,10 +13,9 @@
 # Compilation groups
 #   restoring16  sqrt16, its testbench and the DE1 wrapper          VHDL-93
 #   behavioral   sqrt_behav and its testbench                       VHDL-93
-#   v1, v2       file lists read from modelsim/<v>/sqrt_struct_<v>.mpf   VHDL-2002
+#   v1, v2       explicit file lists in group_files                      VHDL-2002
 # Each group has its own library under work/ (ignored by Git). Files are compiled in dependency order,
-# which is derived from the entity definitions and instantiations. The .mpf files also store
-# compile_order properties; this batch entry point computes its own dependency order.
+# which is derived from the entity definitions and instantiations.
 # Every testbench is announced by a "[ModelSim] BEGIN <group>/<tb>" line and closed by "[ModelSim] END <group>/<tb>".
 # Every entity named tb_* is simulated. Testbenches stop by themselves (run -all), except tb_sqrt_behav,
 # whose clock runs forever and which is run for 16 us as in the recorded run.
@@ -116,13 +115,49 @@ proc group_files {name} {
             return [list [file join $root rtl nonrestoring64 behavioral sqrt_behav.vhd] \
                          [file join $root verification nonrestoring64 behavioral tb_sqrt_behav.vhd]]
         }
-        v1 - v2 {
-            set mpf [file join $root modelsim $name sqrt_struct_$name.mpf]
-            set files {}
-            foreach {all rel} [regexp -all -inline -line {^Project_File_[0-9]+ = (\S+)\s*$} [read_file $mpf]] {
-                lappend files [file normalize [file join [file dirname $mpf] $rel]]
-            }
-            return $files
+        v1 {
+            return [list \
+                [file join $root verification nonrestoring64 structural v1 unit tb_low2.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_reg.vhd] \
+                [file join $root rtl nonrestoring64 structural v1 sqrt_struct_c1.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_components.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_operand_w.vhd] \
+                [file join $root rtl nonrestoring64 structural primitives add_sub.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_johnson_control.vhd] \
+                [file join $root verification nonrestoring64 structural v1 tb_sqrt_struct_c1_directed.vhd] \
+                [file join $root verification nonrestoring64 structural v1 tb_sqrt_struct_c1_numeric.vhd] \
+                [file join $root rtl nonrestoring64 structural common mux2.vhd] \
+                [file join $root verification nonrestoring64 structural v1 tb_sqrt_struct_c1_protocol.vhd] \
+                [file join $root rtl nonrestoring64 structural primitives reg.vhd] \
+                [file join $root rtl nonrestoring64 structural common operand_w.vhd] \
+                [file join $root rtl nonrestoring64 structural common johnson_control.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_mux2.vhd] \
+                [file join $root rtl nonrestoring64 structural v1 sqrt_datapath.vhd] \
+                [file join $root rtl nonrestoring64 structural common sqrt_control.vhd] \
+                [file join $root rtl nonrestoring64 structural v1 low2.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_add_sub.vhd] \
+                [file join $root verification nonrestoring64 structural v1 unit tb_sqrt_control.vhd]]
+        }
+        v2 {
+            return [list \
+                [file join $root verification nonrestoring64 structural v2 tb_equiv_c1_v1_v2.vhd] \
+                [file join $root verification nonrestoring64 structural v2 tb_c1_v2_n8_exhaustive.vhd] \
+                [file join $root rtl nonrestoring64 structural v2 sqrt_struct_c1_v2.vhd] \
+                [file join $root rtl nonrestoring64 structural v1 sqrt_struct_c1.vhd] \
+                [file join $root rtl nonrestoring64 structural primitives add_sub.vhd] \
+                [file join $root verification nonrestoring64 structural v2 tb_sqrt_struct_c1_v2_directed.vhd] \
+                [file join $root rtl nonrestoring64 structural v2 sqrt_datapath_c1_v2.vhd] \
+                [file join $root verification nonrestoring64 structural v2 tb_sqrt_struct_c1_v2_numeric.vhd] \
+                [file join $root rtl nonrestoring64 structural common mux2.vhd] \
+                [file join $root verification nonrestoring64 structural v2 tb_sqrt_struct_c1_v2_protocol.vhd] \
+                [file join $root rtl nonrestoring64 structural v2 low2n_c1_v2.vhd] \
+                [file join $root rtl nonrestoring64 structural primitives reg.vhd] \
+                [file join $root rtl nonrestoring64 structural common operand_w.vhd] \
+                [file join $root rtl nonrestoring64 structural common johnson_control.vhd] \
+                [file join $root verification nonrestoring64 structural v2 tb_low2n_c1_v2.vhd] \
+                [file join $root rtl nonrestoring64 structural v1 sqrt_datapath.vhd] \
+                [file join $root rtl nonrestoring64 structural common sqrt_control.vhd] \
+                [file join $root rtl nonrestoring64 structural v1 low2.vhd]]
         }
     }
     error "unknown group $name"

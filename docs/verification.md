@@ -6,7 +6,7 @@ Run the [batch script](../scripts/modelsim/run_all.do) from the repository root 
 vsim -c -do scripts/modelsim/run_all.do
 ```
 
-The structural suites use the [ModelSim projects](../modelsim/) and require the [external VHDL primitives](../THIRD_PARTY.md). To run only the restoring and behavioral groups without the primitives:
+The structural suites list their files in the batch script and require the [external VHDL primitives](../THIRD_PARTY.md). To run only the restoring and behavioral groups without the primitives:
 
 ```sh
 vsim -c -do 'set groups {restoring16 behavioral}; do scripts/modelsim/run_all.do'

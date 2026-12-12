@@ -20,7 +20,7 @@ Run the VHDL testbenches from the repository root with ModelSim-Altera 10.1d:
 vsim -c -do scripts/modelsim/run_all.do
 ```
 
-The [batch script](scripts/modelsim/run_all.do) runs the restoring and behavioral benches plus the structural suites configured in [modelsim/](modelsim/). The [testbenches](verification/) cover all 65,536 inputs to the 16-bit core, directed 64-bit cases, and protocol and reset behavior. The structural cores require externally supplied `reg.vhd` and `add_sub.vhd`. See [external dependencies](THIRD_PARTY.md) and [verification instructions](docs/verification.md).
+The [batch script](scripts/modelsim/run_all.do) runs the restoring and behavioral benches plus the two structural suites, whose file lists are in the script. The [testbenches](verification/) cover all 65,536 inputs to the 16-bit core, directed 64-bit cases, and protocol and reset behavior. The structural cores require externally supplied `reg.vhd` and `add_sub.vhd`. See [external dependencies](THIRD_PARTY.md) and [verification instructions](docs/verification.md).
 
 Run the exhaustive host C test for the Nios II software reference with `make test`. Remove its build output with `make clean`.
 
