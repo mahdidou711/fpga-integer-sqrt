@@ -1,11 +1,13 @@
 FPGA Integer Square Root — third-party notices
 
-LICENSE applies to the contributions by Mehdi Bouama.
+LICENSE (MIT) covers the original code and documentation of this repository,
+all written by Mehdi Bouama, except the third-party material listed below.
 
 External VHDL primitives
-reg.vhd and add_sub.vhd are required by the structural cores. The suppliers'
-redistribution terms have not been established. This working tree omits the
-source files. See THIRD_PARTY.md for the expected paths and checksums.
+reg.vhd and add_sub.vhd are external VHDL primitives supplied as teaching
+material and required by the structural cores. Their redistribution terms have
+not been established. They are excluded from this distribution and no license is
+granted for them. See THIRD_PARTY.md for the expected paths and checksums.
 
 Intel (Altera) Nios II IP and tool outputs
 The Nios II Qsys designs reference altera_up_avalon_sram and altera_up_clocks

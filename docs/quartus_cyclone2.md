@@ -2,6 +2,8 @@
 
 The comparison used Quartus II 13.0.1 Build 232 SP1 Web Edition (64-bit), device `EP2C20F484C7`, and default seed 1. The behavioral and both structural non-restoring cores used `n = 32`, a 20 ns clock constraint, and automatic placement without pin constraints. The structural cores used the external primitives identified in [THIRD_PARTY.md](../THIRD_PARTY.md).
 
+**Provenance of the figures.** The core-only figures below come from the Quartus campaigns of the archived project of each architecture. Their report summaries are not tracked in this repository; only the DE1 and Nios II summaries are.
+
 | Core | Logic elements | Registers | Slow-model Fmax (MHz) | Setup slack at 20 ns (ns) | 32 / Fmax (ns) |
 |---|---:|---:|---:|---:|---:|
 | Behavioral | 210 | 137 | 167.03 | 14.013 | 191.6 |
@@ -58,7 +60,7 @@ Recovery and removal are the worst values over both timing models; the behaviora
 - **Computation time.** At Fmax, B gains 9.72 ns (5.0 %) on the board against 12.13 ns (6.3 %) for the bare cores; its Fmax is higher by 8.58 MHz (5.2 %). At the 50 MHz board clock both compute in 640 ns.
 - **Critical paths.** In both systems the five most critical setup paths connect registers inside the core. The lower Fmax compared with the bare core (1.9 % for A, 3.3 % for B) therefore probably comes from placement and routing within the complete system.
 
-Limits: the SDC file constrains only the clock, so the 6 input and 34 output ports are unconstrained. Fmax and minimum times come from static timing analysis of one compilation per architecture and were not measured on the board. The board validation covers eight operands.
+Limits: the SDC file constrains only the clock, so the 6 input and 34 output ports are unconstrained. Fmax and minimum times come from static timing analysis of one compilation per architecture and were not measured on the board. The board validation covers eight operands, read manually from the displays and LEDs without a log or photograph.
 
 ## Replay
 
