@@ -64,7 +64,7 @@ begin
         -- Verification of the result, then acquittal.
         --
         -- Numbering of the clock fronts used below:
-        --   E0       : front qui echantillonne start = '1' en WAIT
+        --   E0       : edge that samples start = '1' in WAIT
         --              (loading of registers, no iteration);
         --   E1..E32: n = 32 iterations (one per front);
         --   done = '1' is visible after E32.
@@ -454,7 +454,7 @@ begin
 
 
         ----------------------------------------------------------------
-        -- Fin
+        -- End
         ----------------------------------------------------------------
         report "BEHAVIORAL TESTS PASS"
             severity note;

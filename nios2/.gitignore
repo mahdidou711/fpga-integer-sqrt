@@ -1,6 +1,3 @@
-# Local third-party IP
-/backup_University_Program/
-
 # Quartus, Qsys and ModelSim output
 Quartus/*/db/
 Quartus/*/incremental_db/

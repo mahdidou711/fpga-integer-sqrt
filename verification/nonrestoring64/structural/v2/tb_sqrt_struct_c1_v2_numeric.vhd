@@ -3,8 +3,8 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 
--- VHDL-93, testbench NON synthetisable.
--- Reference independante : algorithme binaire RESTAURATEUR (pas C1).
+-- VHDL-93, testbench, NOT synthesizable.
+-- Independent reference: restoring binary algorithm (not C1).
 -- Each calculation compares the integer square root AND the 32 latency cycles.
 -- No 64-bit conversion to integer or real is used.
 entity tb_sqrt_struct_c1_v2_numeric is
@@ -103,7 +103,7 @@ begin
         begin
             expected_z := isqrt_restoring(input_value);
 
-            -- E0 : echantillonnage de A et passage WAIT -> COMPUTE.
+            -- E0: A is sampled and the state moves from WAIT to COMPUTE.
             wait until falling_edge(c);
             data_port <= input_value;
             start_port <= '1';
@@ -170,7 +170,7 @@ begin
 
         procedure advance_xorshift64(variable s : inout unsigned(63 downto 0)) is
         begin
-            -- Graine non nulle. Sequence deterministe et reproductible.
+            -- Non-zero seed. Deterministic, reproducible sequence.
             s := s xor shift_left(s, 13);
             s := s xor shift_right(s, 7);
             s := s xor shift_left(s, 17);

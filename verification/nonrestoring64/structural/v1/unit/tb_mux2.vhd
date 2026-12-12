@@ -1,7 +1,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
--- COMPONENTS: selection A/B et mise a jour combinatoire.
+-- COMPONENTS: A/B selection and combinational update.
 entity tb_mux2 is
 end entity tb_mux2;
 
@@ -16,16 +16,16 @@ begin
     stim : process
     begin
         a <= x"A5"; b <= x"3C"; sel <= '1'; wait for 10 ns;
-        assert y = x"A5" report "MUX2 FAIL selection A" severity failure;
+        assert y = x"A5" report "MUX2 FAIL select A" severity failure;
 
         sel <= '0'; wait for 10 ns;
-        assert y = x"3C" report "MUX2 FAIL selection B" severity failure;
+        assert y = x"3C" report "MUX2 FAIL select B" severity failure;
 
         b <= x"F0"; wait for 10 ns;
-        assert y = x"F0" report "MUX2 FAIL mise a jour B" severity failure;
+        assert y = x"F0" report "MUX2 FAIL update B" severity failure;
 
         a <= x"01"; sel <= '1'; wait for 10 ns;
-        assert y = x"01" report "MUX2 FAIL mise a jour A" severity failure;
+        assert y = x"01" report "MUX2 FAIL update A" severity failure;
 
         report "TB_MUX2 PASS - 4 of 4" severity note;
         wait;

@@ -3,7 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 
--- Banc de test NON synthetisable, VHDL-93 compatible.
+-- Testbench, NOT synthesizable, VHDL-93 compatible.
 -- The reference uses the restoring binary square root,
 -- different from the non-restoring data path of C1.
 entity tb_sqrt_struct_c1_v2_directed is
@@ -24,7 +24,7 @@ architecture sim of tb_sqrt_struct_c1_v2_directed is
     signal finish_clock : boolean := false;
 
     -- Independent reference by subtraction of the pairs.
-    -- Pas de real, de sqrt flottante, ni de conversion en integer 64 bits.
+    -- No real type, no floating-point sqrt, no conversion to a 64-bit integer.
     function isqrt_restoring(v : std_logic_vector(2*N-1 downto 0))
         return std_logic_vector is
         variable remainder_v : unsigned(2*N+1 downto 0) := (others => '0');
@@ -87,7 +87,7 @@ begin
             data_port <= input_value;
             start_port <= '1';
 
-            -- E0 : acquisition de A et passage WAIT -> COMPUTE.
+            -- E0: A is captured and the state moves from WAIT to COMPUTE.
             wait until rising_edge(c);
             wait for 1 ns;
             start_port <= '0';

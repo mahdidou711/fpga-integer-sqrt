@@ -208,10 +208,10 @@ begin
         -- T2: start remains at 1 in COMPUTE/DONE; A can change to DONE.
         run_case(clk,a,start,result,done,x"FFFFFFFFFFFFFFFF",
                  "T2 start maintained and result frozen in DONE",true,false,true,completed);
-        -- T3: A changes and start parasites in COMPUTE
+        -- T3: A changes and a spurious start occurs in COMPUTE
         -- must not replace the calculation already committed.
         run_case(clk,a,start,result,done,x"123456789ABCDEF0",
-                 "T3 start parasite et A variable en COMPUTE",false,true,true,completed);
+                 "T3 spurious start and changing A in COMPUTE",false,true,true,completed);
         -- T4 / T5: several consecutive transactions without reset.
         run_case(clk,a,start,result,done,x"0000000000000019",
                  "T4 perfect tile without reset",false,false,false,completed);
@@ -226,7 +226,7 @@ begin
         start <= '0';
         wait for 3 ns;
         assert done = '0' and result = ZERO_Z
-            report "PROTOCOL FAIL T6 : front non echantillonne" severity failure;
+            report "PROTOCOL FAIL T6 : edge not sampled" severity failure;
         for k in 1 to 3 loop
             sample_rise(clk);
             assert done = '0' and result = ZERO_Z
@@ -316,14 +316,14 @@ begin
         run_case(clk,a,start,result,done,x"00000000FFFFFFFF",
                  "T11 recovery after reset DONE",false,false,false,completed);
 
-        -- T12: reset a prioritise on start=1 in WAIT.
+        -- T12: reset takes priority over start=1 in WAIT.
         wait until falling_edge(clk);
         reset <= '1';
         start <= '1';
         a <= x"0000000000000004";
         wait for 2 ns;
         assert done = '0' and result = ZERO_Z
-            report "PROTOCOL FAIL T12 : reset et start simultanes" severity failure;
+            report "PROTOCOL FAIL T12 : simultaneous reset and start" severity failure;
         for k in 1 to 2 loop
             sample_rise(clk);
             assert done = '0' and result = ZERO_Z

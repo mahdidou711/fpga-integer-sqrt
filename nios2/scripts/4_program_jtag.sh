@@ -17,7 +17,7 @@ Usage: $0 --confirm-jtag [--fpga | --elf | --all] <pio | pio_no_data_cache>
        $0 --confirm-jtag [--fpga | --elf | --all] --placement <onchip | sram | sdram> <nios2[esf]*>
   --confirm-jtag : Explicit confirmation is required before JTAG access.
   --placement    : Benchmark ELF memory placement.
-  --fpga         : Programme uniquement le bitstream FPGA (.sof) via quartus_pgm.
+  --fpga         : Programs only the FPGA bitstream (.sof) through quartus_pgm.
   --elf          : Download and run the ELF only.
   --all          : Program the FPGA, then download and run the ELF (default).
 EOF

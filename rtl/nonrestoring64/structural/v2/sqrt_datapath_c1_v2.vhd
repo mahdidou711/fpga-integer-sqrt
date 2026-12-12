@@ -12,11 +12,11 @@ entity sqrt_datapath_c1_v2 is
     port (
         clk     : in  std_logic;
         a       : in  std_logic_vector(2*n-1 downto 0);
-        sel_d   : in  std_logic;  -- 1 : charger A ; 0 : decaler D de 2 bits
-        ld_d    : in  std_logic;  -- enable synchrone de D
+        sel_d   : in  std_logic;  -- 1: load A; 0: shift D by 2 bits
+        ld_d    : in  std_logic;  -- synchronous enable of D
         init_dp : in  std_logic;  -- Asynchronous initialization of R and Z (WAIT)
-        ld_r    : in  std_logic;  -- enable synchrone de R
-        ld_z    : in  std_logic;  -- enable synchrone de Z
+        ld_r    : in  std_logic;  -- synchronous enable of R
+        ld_z    : in  std_logic;  -- synchronous enable of Z
         result  : out std_logic_vector(n-1 downto 0)
     );
 end entity sqrt_datapath_c1_v2;

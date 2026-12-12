@@ -7,7 +7,7 @@ entity sqrt_control is
     port (
         clk      : in  std_logic;
         reset    : in  std_logic;  -- '1': asynchronous return to WAIT
-        start    : in  std_logic;  -- demande acceptee uniquement en WAIT
+        start    : in  std_logic;  -- request accepted only in WAIT
         last     : in  std_logic;  -- from Johnson counter, before En
         sel_d    : out std_logic;  -- '1' : A ; '0' : D decale
         ld_d     : out std_logic;  -- loading register D

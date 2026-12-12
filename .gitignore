@@ -50,6 +50,4 @@ modelsim.ini
 !/nios2/results/coprocessor_pio/
 !/nios2/results/custom_instruction/
 !/nios2/results/avalon_mm/
-/documentation_interne/
-AGENTS.md
 .env
